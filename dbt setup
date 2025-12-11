@@ -1,0 +1,197 @@
+                       dbt Setup
+Contents
+Accounts	2
+Snowflake Trial Account	2
+Account Creation Steps	2
+Sample DB and Schema Creation	4
+GitHub Account	6
+Account Creation Steps	6
+Repository Creation	7
+Applications	10
+Git Bash	10
+Installation Steps	10
+Git Configuration	10
+VS Code	11
+Installation Steps	11
+Profile Creation	11
+dbt Project Creation	15
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accounts
+Snowflake Trial Account
+Account Creation Steps
+Link - Snowflake Trial
+1.	Provide the required details (use for personal ids), refer below screenshot and click “Continue”.
+ 
+2.	Provide company name and job title (can be test), select Snowflake edition “Enterprise”, cloud provider – AWS and Region – US East (Ohio) and click on “Get started”. It will ask for captcha check complete the same and click on “Verify”.   
+
+3.	It will ask to select use for snowflake and preferred language, refer the below screenshot, click on “Continue” to select values for both and then click on “Submit”.   
+4.	You will receive an email to activate your account. Open the email and click on “CLICK TO ACTIVATE”.
+   
+5.	This open the screen setup “username” and password”.
+Note – Please take a note of these as these will be used while setting up dbt project.
+ 
+6.	This will create a trial snowflake account. 
+Note- Save the URL, as this will be used to create login to this account.
+ 
+Sample DB and Schema Creation
+1.	Click on “+” and then click on “SQL File” to create sql file.
+ 
+2.	Copy and paste below sql (1), select everything and Run (2), this will create the data and schema in snowflake.
+
+ 
+3.	Verify if database and schemas are created. On the same screen, you should see the “Database Explorer”, refresh to see the newly created databases (1),  you should see the database - “TEST”, click on it to view its schema, you should see the three schemas created – RAW, TRANSFORM, DATA_PRODUCT.
+ 
+
+
+
+
+GitHub Account
+Account Creation Steps
+Link - GitHub · Change is constant. GitHub keeps you ahead. · GitHub
+1.	Click on “Sign up 
+2.	Provide the details asked (use personal ids) and click on “Create account”. It will ask for 5 puzzle, solve all of them and “Submit”. This will verify the browser and account and log you in.
+Note – if this fails, use “Continue with Google”  to login.
+   
+ 
+Repository Creation
+1.	Click on “Create repository”.
+  
+2.	Give a repository name and toggle to On the “Add README” and click on “Create repository”.
+ 
+3.	You should see something like this (screenshot below). Click on “main”.
+ 
+
+
+
+
+4.	This will show all the branches, type a name of new feature branch – feature/dbt_project (you can use any branch name) (1) and click on create option (2).
+ 
+This will open your newly created branch.
+ 
+
+
+
+
+
+Applications
+Git Bash 
+Installation Steps
+Link - Git - Install for Windows
+1.	Download the installer from the above link.
+2.	Install the application as per the instruction comes up on installer window
+3.	Follow the instructions on the installer window to install the application
+Git Configuration
+1.	Open git bash
+2.	Type the following commands and press enter.
+
+ 
+
+
+
+
+
+
+
+
+
+VS Code
+Installation Steps
+Link -  Download Visual Studio Code - Mac, Linux, Windows
+1.	Download the installer from the above link.
+2.	Run the installer.
+3.	Follow the instructions on the installer window to install the application.
+Profile Creation
+dbtCore-VS Code Profile -  
+1.	Download the above file.
+2.	Open VS Code.
+3.	Click on setting Option on the bottom left corner of the screen.
+ 
+4.	Click on “Profiles”.
+ 
+
+
+
+5.	Click on down arrow (1) and click on “Import Profile...” (2). 
+6.	Click on “Select File…”. 
+7.	Navigate to the location where you downloaded the dbtCore-VS Code Profile – “dbtCoreApplication.code-profile” and open it.
+ 
+8.	Click on “Create”.
+ 
+9.	It will take few seconds and then gets created. Click on the check mark to use the profile.  
+10.	Click on explorer (1) then click on “Terminal” (2) and then click on “New Terminal” (3). 
+ 
+11.	The step 10 will automatically create a python virtual environment, install the required libraries and give you the option to clone repo.  Type “yes” and follow for next setup to get details required to clone the repo.
+ 
+12.	Got to GITHUB, login if required, select the newly created repository.
+ 
+13.	Click on “main” (1) and select the newly created branch (2).
+ 
+14.	Click on “Code” (1), then click on “HTTPS”, if not already selected (2), click on copy option (3). Save this value, as this will be the repository link.
+ 
+15.	Go to VS Code and paste the copied repo link (1). This will ask for branch name, type out the newly created branch name (2) and press enter this will clone the branch in your local. The highlighted path will be the place where you will find the branch code.
+ 
+
+16.	Navigate to the path highlighted in above screenshot and search for the folder name same are your repository name.
+ 
+dbt Project Creation
+1.	Open your cloned folder (from above screenshot – Step 16 of Profile Creation) and copy the path
+ 
+2.	Go to VS Code and in the terminal, type – cd <copied path>
+ 
+3.	Get the required details from for dbt project creation.
+a.	Go to Snowflake use the URL saved (Step 6 of Account Creation Step of Snowflake Trial Account), login if required.
+b.	Click on your initials (bottom left corner of the screen), click on the Account and click on “View account details”
+ 
+c.	Copy the value of “Account identifier”
+  
+4.	Go to VS Code, perform 2 if not done already, type – dbt init
+Provide the following values and press enter after each
+Project Name – dbt_demo (can use any other name as well),
+Database – 1 (for snowflake),
+Account – Value copied in step 3c,
+User – Value copied in Step 5 of Account Creation Step of Snowflake Trial Account,
+Password – type 1 to use password for login and enter the password (copied in Step 5 of Account Creation Step of Snowflake Trial Account)  
+Note- it won’t show up in terminal while you are entering),
+Role – ACCOUNTADMIN, 
+Warehouse- COMPUTE_WH, 
+Database – TEST, 
+Schema – TRANSFORM, 
+threads -1
+ 
+This will create a dbt project for you.
+
+
+
+5.	Under explorer, under “No Folder Open”, click on “Open Folder” (1), drag to adjust the width of this section (2). 
+  
+6.	Navigate to the repository folder (1), under this you will have another folder with same name are project name in step 4 (2), open that open folder you should see all dbt specific folder, click on “select Folder” (3)
+ 
+
+
+
+
+
+
+
+
+7.	If above folder removed the profile (you will see layout changed and extensions not showing up – highlighted in the below screenshot), click on setting option (1), click on “Profile” (2) and select “dbtCoreApplication” (3).
+
+ 
+8.	Under “SOURCE CONTROL : CHANGES” click on “Open Repository” and select your repository.
+ 
+9.	Open any sample model to view the code.
+ 
